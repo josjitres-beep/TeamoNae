@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para Nae</title>
+
+<style>
+
+/* ---------------- RESET ---------------- */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+/* ---------------- BODY ---------------- */
+
+body{
+
+font-family:Segoe UI, Arial, sans-serif;
+
+background:#020412;
+
+color:white;
+
+min-height:100vh;
+
+overflow-y:auto;
+
+}
+
+/* ---------------- UNIVERSO ---------------- */
+
+#universe{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+z-index:-3;
+
+background:
+radial-gradient(circle at 15% 20%, #0b1a3a, transparent 40%),
+radial-gradient(circle at 85% 80%, #071022, transparent 40%),
+linear-gradient(#020412,#000000);
+
+}
+
+/* ---------------- ESTRELLAS ---------------- */
+
+.star{
+
+position:absolute;
+
+width:2px;
+height:2px;
+
+background:white;
+
+border-radius:50%;
+
+opacity:0.8;
+
+animation:twinkle 4s infinite ease-in-out;
+
+}
+
+@keyframes twinkle{
+
+0%{opacity:0.2;}
+50%{opacity:1;}
+100%{opacity:0.2;}
+
+}
+
+/* ---------------- ESTRELLA FUGAZ ---------------- */
+
+.shooting{
+
+position:absolute;
+
+width:120px;
+height:2px;
+
+background:linear-gradient(90deg,white,transparent);
+
+opacity:0.8;
+
+transform:rotate(-45deg);
+
+animation:shoot 2s linear forwards;
+
+}
+
+@keyframes shoot{
+
+0%{
+transform:translateX(-200px) translateY(-200px) rotate(-45deg);
+opacity:1;
+}
+
+100%{
+transform:translateX(800px) translateY(800px) rotate(-45deg);
+opacity:0;
+}
+
+}
+
+/* ---------------- CONTENEDOR ---------------- */
+
+.wrapper{
+
+width:100%;
+
+display:flex;
+
+justify-content:center;
+
+padding:80px 20px;
+
+}
+
+/* ---------------- TARJETA ---------------- */
+
+.container{
+
+width:100%;
+max-width:720px;
+
+padding:50px;
+
+border-radius:20px;
+
+background:rgba(10,15,35,0.75);
+
+backdrop-filter:blur(14px);
+
+box-shadow:
+0 0 40px rgba(0,0,0,0.9),
+0 0 80px rgba(0,60,180,0.3);
+
+text-align:center;
+
+animation:fadeIn 1.2s ease;
+
+}
+
+@keyframes fadeIn{
+
+from{
+opacity:0;
+transform:translateY(40px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+/* ---------------- TITULO ---------------- */
+
+.title{
+
+font-size:30px;
+
+color:#9bbcff;
+
+margin-bottom:25px;
+
+}
+
+/* ---------------- TEXTO ---------------- */
+
+.text{
+
+font-size:18px;
+
+line-height:1.8;
+
+margin-top:18px;
+
+color:#d4e1ff;
+
+}
+
+/* ---------------- BOTON PRINCIPAL ---------------- */
+
+.button{
+
+margin-top:30px;
+
+padding:15px 36px;
+
+font-size:18px;
+
+border:none;
+
+border-radius:40px;
+
+cursor:pointer;
+
+background:#1b3cff;
+
+color:white;
+
+transition:0.3s;
+
+box-shadow:0 0 15px rgba(80,120,255,0.6);
+
+}
+
+.button:hover{
+
+transform:scale(1.08);
+
+background:#4c6fff;
+
+box-shadow:0 0 30px rgba(100,140,255,0.9);
+
+}
+
+/* ---------------- BOTONES OPCION ---------------- */
+
+.choiceArea{
+
+margin-top:35px;
+
+display:none;
+
+}
+
+.choice{
+
+margin:10px;
+
+padding:14px 40px;
+
+font-size:18px;
+
+border:none;
+
+border-radius:40px;
+
+cursor:pointer;
+
+background:#152c8a;
+
+color:white;
+
+transition:0.3s;
+
+}
+
+.choice:hover{
+
+transform:scale(1.08);
+
+background:#2c49c7;
+
+box-shadow:0 0 20px rgba(90,130,255,0.8);
+
+}
+
+/* ---------------- MENSAJES FINALES ---------------- */
+
+.final{
+
+display:none;
+
+margin-top:30px;
+
+font-size:24px;
+
+color:#9bd0ff;
+
+animation:fadeIn 1s ease;
+
+}
+
+</style>
+
+</head>
+
+
+
+<body>
+
+<div id="universe"></div>
+
+
+
+<div class="wrapper">
+
+<div class="container">
+
+<div class="title">
+Toca el botón de abajo tonta
+</div>
+
+
+
+<button class="button" onclick="startMessage()">
+Te amo
+</button>
+
+
+
+<div id="messageArea" class="text" style="display:none;">
+
+<p>
+Nae, te amo mucho, eres el amor de mi vida y realmente no sería capaz de enojarme contigo para nada.
+</p>
+
+<p>
+Realmente jamás he dejado de pensar en ti.
+</p>
+
+<p>
+Desde que nos conocimos en 25 de julio de 2025 (creo que fue esa fecha JAJSJAJA).
+</p>
+
+<p>
+Pero realmente sí te amo mucho tonta.
+</p>
+
+<p>
+Y realmente me costó hacer este pequeño detalle JAJAJA.
+</p>
+
+</div>
+
+
+
+<div id="questionArea" class="choiceArea">
+
+<p class="text">
+La pregunta del millón es...
+</p>
+
+<p class="text">
+¿Quieres ser la noviecita tonta de este estúpido imbécil que no te supo valorar lo suficiente,
+pero ahora sí quiere valorarte lo suficiente porque te ama mucho?
+</p>
+
+
+
+<button class="choice" onclick="yesAnswer()">
+Sí
+</button>
+
+<button class="choice" onclick="noAnswer()">
+No
+</button>
+
+</div>
+
+
+
+<div id="finalYes" class="final">
+Te amo mucho mi niña hermosa &lt;3
+</div>
+
+
+
+<div id="finalNo" class="final"> Perra triple hdp
+</div>
+
+
+
+</div>
+
+</div>
+
+
+
+<script>
+
+/* ---------- CREAR ESTRELLAS ---------- */
+
+function createStars(){
+
+const universe = document.getElementById("universe")
+
+for(let i=0;i<150;i++){
+
+let star = document.createElement("div")
+
+star.classList.add("star")
+
+star.style.left = Math.random()*100+"vw"
+star.style.top = Math.random()*100+"vh"
+
+star.style.animationDuration = (Math.random()*5+3)+"s"
+
+universe.appendChild(star)
+
+}
+
+}
+
+createStars()
+
+/* ---------- ESTRELLA FUGAZ ---------- */
+
+function shootingStar(){
+
+const universe = document.getElementById("universe")
+
+let star = document.createElement("div")
+
+star.classList.add("shooting")
+
+star.style.top = Math.random()*40+"vh"
+star.style.left = Math.random()*20+"vw"
+
+universe.appendChild(star)
+
+setTimeout(()=>{
+star.remove()
+},2000)
+
+}
+
+setInterval(shootingStar,8000)
+
+/* ---------- MOSTRAR MENSAJE ---------- */
+
+function startMessage(){
+
+document.getElementById("messageArea").style.display="block"
+
+setTimeout(()=>{
+
+document.getElementById("questionArea").style.display="block"
+
+window.scrollTo({
+top:document.body.scrollHeight,
+behavior:"smooth"
+})
+
+},1200)
+
+}
+
+/* ---------- RESPUESTA SI ---------- */
+
+function yesAnswer(){
+
+document.getElementById("finalYes").style.display="block"
+document.getElementById("finalNo").style.display="none"
+
+}
+
+/* ---------- RESPUESTA NO ---------- */
+
+function noAnswer(){
+
+document.getElementById("finalNo").style.display="block"
+document.getElementById("finalYes").style.display="none"
+
+}
+
+</script>
+
+</body>
+</html>
